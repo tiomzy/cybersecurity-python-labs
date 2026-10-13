@@ -1,31 +1,36 @@
+"""Завдання 1: Комплексний аналізатор надійності паролів (варіант 1)."""
+
 import os
 import random
 import sys
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
-from shared.student import STUDENT_NAME, VARIANT_NUMBER
+sys.path.append(
+    os.path.abspath(os.path.join(os.path.dirname(__file__), "../../"))
+)
 
-PASSWORDS = [
+from shared.student import GROUP_NAME, STUDENT_NAME, VARIANT_NUMBER
+
+passwords = [
     "password123",
     "Qwerty!2023",
     "admin",
-    "MyP@ssword",
+    "MyP@ssw0rd",
     "123456",
     "SecurePass!",
     "test",
-    "P@ssword123",
+    "P@ssw0rd123",
     "welcome",
     "StrongP@ss1",
+    "122123123",
+    "GFGgg@#123123",
 ]
-
-CRITERIA = {
+criteria = {
     "min_length": 8,
     "require_digits": True,
     "require_upper": True,
     "require_special": True,
 }
-
-FORBIDDEN_PASSWORDS = {
+forbidden_passwords = {
     "password",
     "123456",
     "admin",
@@ -34,58 +39,68 @@ FORBIDDEN_PASSWORDS = {
     "qwerty",
 }
 
+DUPLICATES_COUNT = 3
+STRONG_LENGTH_BONUS = 4
 
-def add_random_duplicates(passwords_list):
-    result = list(passwords_list)
-    for _ in range(3):
-        idx = random.randint(0, len(passwords_list) - 1)
-        result.append(passwords_list[idx])
+
+def add_duplicates(pwd_list: list, count: int = DUPLICATES_COUNT) -> list:
+    """Повертає копію списку з дублікатами `count` випадкових паролів."""
+    result = pwd_list.copy()
+    indices = random.sample(range(len(pwd_list)), count)
+    for idx in indices:
+        result.append(pwd_list[idx])
     return result
 
 
-def check_strength(password, all_passwords, criteria, forbidden):
-    min_len = criteria["min_length"]
+def get_char_groups(pwd: str) -> dict:
+    """Визначає, які групи символів присутні в паролі."""
+    return {
+        "digit": any(c.isdigit() for c in pwd),
+        "upper": any(c.isupper() for c in pwd),
+        "lower": any(c.islower() for c in pwd),
+        "special": any(not c.isalnum() for c in pwd),
+    }
 
-    if password.lower() in forbidden or len(password) < min_len:
+
+def analyze_password(pwd: str, all_pwds: list) -> str:
+    """Оцінює надійність пароля з урахуванням критеріїв та повторів."""
+    min_len = criteria["min_length"]
+    if pwd in forbidden_passwords or len(pwd) < min_len:
         return "Заборонений"
 
-    has_digit = any(c.isdigit() for c in password)
-    has_upper = any(c.isupper() for c in password)
-    has_lower = any(c.islower() for c in password)
-    has_special = any(not c.isalnum() for c in password)
+    groups = get_char_groups(pwd)
+    all_criteria_met = (
+        (groups["digit"] or not criteria["require_digits"])
+        and (groups["upper"] or not criteria["require_upper"])
+        and (groups["special"] or not criteria["require_special"])
+    )
+    is_unique = all_pwds.count(pwd) == 1
 
-    all_criteria = has_digit and has_upper and has_lower and has_special
-    is_unique = all_passwords.count(password) == 1
-
-    if all_criteria and len(password) >= (min_len + 4) and is_unique:
-        return "Дуже сильний"
-
-    if all_criteria and len(password) < (min_len + 4):
+    if all_criteria_met:
+        if len(pwd) >= min_len + STRONG_LENGTH_BONUS and is_unique:
+            return "Дуже сильний"
         return "Сильний"
 
-    matched = sum([has_digit, has_upper, has_lower, has_special])
-    if len(password) >= min_len and matched > 1:
+    if sum(groups.values()) >= 2:
         return "Середній"
-
-    if matched >= 1:
-        return "Слабкий"
-
-    return "Заборонений"
+    return "Слабкий"
 
 
-def run_task1():
-    print("=" * 60)
-    print(f"Завдання 1 | Студент: {STUDENT_NAME} | Варіант: {VARIANT_NUMBER}")
-    print("=" * 60)
+def run_task1() -> None:
+    """Запускає аналіз паролів і виводить таблицю результатів."""
+    print(
+        f"=== Завдання 1 | Студент: {STUDENT_NAME} ({GROUP_NAME}), "
+        f"Варіант {VARIANT_NUMBER} ==="
+    )
+    pwd_list = add_duplicates(passwords)
 
-    work_passwords = add_random_duplicates(PASSWORDS)
-
-    print(f"{'№':<4} {'Пароль':<16} {'Довжина':<10} {'Надійність'}")
-    print("-" * 55)
-
-    for i, pwd in enumerate(work_passwords, 1):
-        grade = check_strength(pwd, work_passwords, CRITERIA, FORBIDDEN_PASSWORDS)
-        print(f"{i:<4} {pwd:<16} {len(pwd):<10} {grade}")
+    print("\nРезультати аналізу паролів:")
+    print(f"{'№':<3} | {'Пароль':<15} | {'Повторів':<8} | Статус")
+    print("-" * 50)
+    for num, pwd in enumerate(pwd_list, start=1):
+        status = analyze_password(pwd, pwd_list)
+        repeats = pwd_list.count(pwd)
+        print(f"{num:<3} | {pwd:<15} | {repeats:<8} | {status}")
 
 
 if __name__ == "__main__":

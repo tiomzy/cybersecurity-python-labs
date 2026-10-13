@@ -1,25 +1,20 @@
+"""Головний файл ЛР №1: послідовно запускає всі три завдання."""
+
 import os
 import sys
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "../../")))
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from labs.lab01.task1 import run_task1
-from labs.lab01.task2 import run_task2
-from labs.lab01.task3 import run_task3
-from shared.student import GROUP_NAME, STUDENT_NAME, VARIANT_NUMBER
+from task1 import run_task1
+from task2 import run_task2
+from task3 import main as run_task3
 
 
-def main():
-    print("=" * 60)
-    print("Лабораторна робота №1")
-    print(f"Студент: {STUDENT_NAME} | Група: {GROUP_NAME} | Варіант: {VARIANT_NUMBER}")
-    print("=" * 60)
-
-    run_task1()
-    print("\n")
-    run_task2()
-    print("\n")
-    run_task3()
+def main() -> None:
+    """Запускає завдання 1-3."""
+    for run in (run_task1, run_task2, run_task3):
+        run()
+        print()
 
 
 if __name__ == "__main__":

@@ -1,0 +1,112 @@
+{
+  "summary": {
+    "log_file": "labs\\lab02\\data\\data_v01\\access.log",
+    "total_entries_processed": 68,
+    "time_range": {
+      "start": "2026-09-27T08:00:00+03:00",
+      "end": "2026-09-27T19:06:00+03:00"
+    },
+    "min_status": 400,
+    "total_error_events": 35,
+    "total_attacks_detected": 6
+  },
+  "top_error_ips": [
+    {
+      "ip": "203.0.113.99",
+      "error_count": 18,
+      "status_distribution": {
+        "401": 2,
+        "400": 4,
+        "404": 9,
+        "403": 2,
+        "500": 1
+      }
+    },
+    {
+      "ip": "192.0.2.11",
+      "error_count": 7,
+      "status_distribution": {
+        "401": 3,
+        "500": 1,
+        "400": 2,
+        "404": 1
+      }
+    },
+    {
+      "ip": "192.0.2.10",
+      "error_count": 4,
+      "status_distribution": {
+        "500": 2,
+        "403": 1,
+        "400": 1
+      }
+    },
+    {
+      "ip": "203.0.113.45",
+      "error_count": 3,
+      "status_distribution": {
+        "400": 1,
+        "404": 1,
+        "403": 1
+      }
+    },
+    {
+      "ip": "198.51.100.23",
+      "error_count": 3,
+      "status_distribution": {
+        "403": 2,
+        "404": 1
+      }
+    }
+  ],
+  "attacks": [
+    {
+      "ip": "203.0.113.99",
+      "timestamp": "2026-09-27T18:30:00+03:00",
+      "attack_type": "SQLi",
+      "method": "GET",
+      "uri": "/login?user=admin' OR '1'='1",
+      "matched_pattern": "' OR '1'='1"
+    },
+    {
+      "ip": "203.0.113.99",
+      "timestamp": "2026-09-27T18:32:00+03:00",
+      "attack_type": "SQLi",
+      "method": "GET",
+      "uri": "/search?q=1%27%20OR%201%3D1--",
+      "matched_pattern": "' OR 1=1"
+    },
+    {
+      "ip": "203.0.113.99",
+      "timestamp": "2026-09-27T18:34:00+03:00",
+      "attack_type": "Directory Traversal",
+      "method": "GET",
+      "uri": "/../../etc/passwd",
+      "matched_pattern": "../"
+    },
+    {
+      "ip": "203.0.113.99",
+      "timestamp": "2026-09-27T18:36:00+03:00",
+      "attack_type": "Directory Traversal",
+      "method": "GET",
+      "uri": "/download?file=../../../etc/shadow",
+      "matched_pattern": "../"
+    },
+    {
+      "ip": "203.0.113.99",
+      "timestamp": "2026-09-27T18:38:00+03:00",
+      "attack_type": "XSS",
+      "method": "GET",
+      "uri": "/search?q=<script>alert(1)</script>",
+      "matched_pattern": "<script>"
+    },
+    {
+      "ip": "203.0.113.99",
+      "timestamp": "2026-09-27T18:40:00+03:00",
+      "attack_type": "XSS",
+      "method": "GET",
+      "uri": "/comment?text=%3Cscript%3Ealert(1)%3C/script%3E",
+      "matched_pattern": "<script>"
+    }
+  ]
+}
