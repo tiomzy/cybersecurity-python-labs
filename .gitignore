@@ -12,3 +12,10 @@ venv/
 
 # Згенеровані дані (хеші паролів, логи) не потрапляють у репозиторій
 labs/lab01/data/
+
+# Робочі файли бази даних SQLite ЛР №3
+labs/lab03/data/*.sqlite3
+labs/lab03/data/*.sqlite3-*
+labs/lab03/data/*.db
+labs/lab03/data/*.db-*
+
