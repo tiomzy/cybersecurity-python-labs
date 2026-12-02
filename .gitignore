@@ -7,8 +7,9 @@ __pycache__/
 .venv/
 venv/
 
-# Кеш Ruff
+# Кеш Ruff та pytest
 .ruff_cache/
+.pytest_cache/
 
 # Згенеровані дані (хеші паролів, логи) не потрапляють у репозиторій
 labs/lab01/data/

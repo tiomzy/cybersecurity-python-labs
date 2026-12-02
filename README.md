@@ -15,5 +15,7 @@ python -m labs.lab02.main analyze  # ЛР №2: аналізатор access.log
 python -m labs.lab03.database      # ЛР №3: створення таблиць SQLite
 python -m labs.lab03.seed          # ЛР №3: початкове заповнення бази з seed.json
 uvicorn labs.lab03.main:app --reload --host 127.0.0.1 --port 8000  # ЛР №3: запуск API
+python -m labs.lab04.main --cve CVE-2099-10001 --input labs/lab04/data/nvd_sample.json  # ЛР №4: локальний режим
+python -m pytest labs/lab04/tests -q  # ЛР №4: автоматизовані тести
 ruff check . && ruff format --check .
 ```
